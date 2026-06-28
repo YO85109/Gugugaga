@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Quest Wiki</title>
+    <style>
+        /* Modern Gaming Wiki Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            
+            /* --- BACKGROUND IMAGE INITIALIZED --- */
+            background-image: linear-gradient(rgba(18, 24, 31, 0.85), rgba(18, 24, 31, 0.85)), url('https://i.imgur.com/OxgYUq3.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            color: #e2e8f0;
+        }
+
+        /* Wiki Header Navigation */
+        header {
+            background-color: #1a222d;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #4caf50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .wiki-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #4caf50;
+            letter-spacing: 1px;
+        }
+
+        header .wiki-title span {
+            color: #ffffff;
+        }
+
+        nav a {
+            color: #a0aec0;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #4caf50;
+        }
+
+        /* Main Workspace Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Alert/Notice Bar */
+        .notice-bar {
+            background-color: #232e3c;
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* Wiki Main Layout Grid */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 950px) {
+            .layout-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Section Cards */
+        .wiki-section {
+            background-color: rgba(26, 34, 45, 0.95);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #2d3748;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .wiki-section h2 {
+            color: #ffffff;
+            margin-top: 0;
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .wiki-section p {
+            font-size: 14px;
+            color: #a0aec0;
+            margin-bottom: 20px;
+        }
+
+        /* Database Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(35, 46, 60, 0.9);
+            color: #4caf50;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(45, 55, 72, 0.5);
+            font-size: 14px;
+        }
+
+        /* Item Rarity Tags */
+        .rarity {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .common { background-color: #4a5568; color: #fff; }
+        .rare { background-color: #2b6cb0; color: #fff; }
+        .epic { background-color: #805ad5; color: #fff; }
+        .legendary { background-color: #d69e2e; color: #fff; }
+        .mythic { background-color: #b83280; color: #fff; }
+
+        /* Sidebar Elements */
+        .sidebar-widget {
+            background-color: rgba(26, 34, 45, 0.95);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #2d3748;
+            position: sticky;
+            top: 90px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .sidebar-widget h3 {
+            margin-top: 0;
+            color: #4caf50;
+            font-size: 16px;
+        }
+
+        .code-box {
+            background-color: #12181f;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border: 1px dashed #4caf50;
+        }
+
+        .copy-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .copy-btn:hover { background-color: #45a049; }
+
+        /* --- INTERACTIVE TRANSPARENT MASCOT SYSTEM --- */
+        .mascot-container {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        /* Mascot Speech Bubble */
+        .mascot-bubble {
+            background-color: #ffffff;
+            color: #12181f;
+            padding: 8px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .mascot-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 45px;
+            border-width: 5px 5px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+
+        .mascot-bubble.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Transparent Custom Character Dimensions */
+        .custom-mascot-img {
+            width: 100px; 
+            height: auto;
+            max-height: 150px;
+            object-fit: contain;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+            /* Base shadow on outline shape */
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+        }
+
+        /* Hover Bounce & Glow Reaction */
+        .mascot-container:hover .custom-mascot-img {
+            transform: translateY(-8px) scale(1.08);
+            /* Adds a stylized green neon drop shadow to match the theme */
+            filter: drop-shadow(0 0 12px rgba(76, 175, 80, 0.6)) brightness(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <header>
+        <div class="wiki-title">GARDEN QUEST <span>WIKI</span></div>
+        <nav>
+            <a href="#seeds">Seeds</a>
+            <a href="#weather">Weather</a>
+            <a href="#mutations">Mutations</a>
+            <a href="#islands">Islands</a>
+            <a href="#fish">Fish</a>
+            <a href="#bugs">Bugs</a>
+            <a href="#flowers">Flowers</a>
+            <a href="#mounts">Mounts</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- Global Notice Announcement -->
+        <div class="notice-bar">
+            <strong>Wiki Update:</strong> Welcome to your completed blueprint layout framework. Click on your custom mascot in the corner to see its dialogue reactions!
+        </div>
+
+        <div class="layout-grid">
+            
+            <!-- Left Primary Column (Game Data Sections) -->
+            <main>
+                
+                <!-- Seeds Section -->
+                <section class="wiki-section" id="seeds">
+                    <h2>Seeds Database</h2>
+                    <p>Track your baseline seed drops, costs, and growth dynamics here.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Seed Name</th>
+                                <th>Cost / Source</th>
+                                <th>Rarity</th>
+                                <th>Growth Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Seed Name Here]</td>
+                                <td>0 Sheckles</td>
+                                <td><span class="rarity common">Common</span></td>
+                                <td>00:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Weather Section -->
+                <section class="wiki-section" id="weather">
+                    <h2>Weather Patterns</h2>
+                    <p>Document the global environmental changes and time cycles here.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Weather Type</th>
+                                <th>Duration</th>
+                                <th>Global Multiplier / Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Weather Name]</td>
+                                <td>0 mins</td>
+                                <td>None</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Mutations Section -->
+                <section class="wiki-section" id="mutations">
+                    <h2>Mutation Matrix</h2>
+                    <p>Log special crop variations, weight requirements, and cross-breeding results here.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Base Item</th>
+                                <th>Mutation Result</th>
+                                <th>Required Conditions (Weather/Gear)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Base Seed]</td>
+                                <td>[Mutated Form]</td>
+                                <td>[Specific Weather Conditions]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Islands Section -->
+                <section class="wiki-section" id="islands">
+                    <h2>Islands &amp; Zones</h2>
+                    <p>Map out unique unlockable regions, fast-travel zones, and requirements.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Island / Area</th>
+                                <th>Unlock Cost</th>
+                                <th>Unique Nodes / Mechanics</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Zone Title]</td>
+                                <td>Level / Cash Check</td>
+                                <td>Special NPCs, unique soil type, etc.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Fish Section -->
+                <section class="wiki-section" id="fish">
+                    <h2>Fish Directory</h2>
+                    <p>Catalog aquatic drops, bait profiles, and water habitat locations.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fish Species</th>
+                                <th>Location / Pool</th>
+                                <th>Rarity</th>
+                                <th>Selling Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Fish Name]</td>
+                                <td>Dock / Ocean</td>
+                                <td><span class="rarity rare">Rare</span></td>
+                                <td>0 Sheckles</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Bugs Section -->
+                <section class="wiki-section" id="bugs">
+                    <h2>Bug &amp; Insect Registry</h2>
+                    <p>List bugs that spawn around the environment, catch requirements, and net variations.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Insect Name</th>
+                                <th>Spawn Location</th>
+                                <th>Time / Condition</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Bug Name]</td>
+                                <td>Near Flowers</td>
+                                <td>Day / Night</td>
+                                <td>0 Sheckles</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Flowers Section -->
+                <section class="wiki-section" id="flowers">
+                    <h2>Flower Catalog</h2>
+                    <p>Organize decorative flora data, cross-pollination pairings, and honeycomb synergies.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Flower Type</th>
+                                <th>Color / Variant</th>
+                                <th>Rarity</th>
+                                <th>Beekeeping Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Flower Name]</td>
+                                <td>Default</td>
+                                <td><span class="rarity epic">Epic</span></td>
+                                <td>Boosts Honey Rate</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Mounts Section -->
+                <section class="wiki-section" id="mounts">
+                    <h2>Mounts &amp; Transport</h2>
+                    <p>Track rideable options, speed enhancements, and unlock requirements across fields.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mount Name</th>
+                                <th>Speed Boost</th>
+                                <th>Rarity / Source</th>
+                                <th>How to Obtain</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[Mount Name]</td>
+                                <td>+0% Speed</td>
+                                <td><span class="rarity legendary">Legendary</span></td>
+                                <td>[Tokens / Level Achievement]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </main>
+
+            <!-- Right Sidebar Column (Promo Codes Widget) -->
+            <aside>
+                <div class="sidebar-widget">
+                    <h3>Active Promo Codes</h3>
+                    <p>Click to copy active values:</p>
+                    
+                    <div class="code-box">
+                        <span>CODE_HERE</span>
+                        <button class="copy-btn" onclick="copyCode('CODE_HERE')">Copy</button>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Interactive Transparent Mascot Markup -->
+    <div class="mascot-container" onclick="triggerMascotSpeech()">
+        <div class="mascot-bubble" id="speechBubble">Hi there!</div>
+        <img src="https://files.catbox.moe/pu1q8m.png" class="custom-mascot-img" id="mascotSprite" alt="Mascot">
+    </div>
+
+    <!-- JavaScript Module -->
+    <script>
+        function copyCode(text) {
+            navigator.clipboard.writeText(text);
+            alert("Copied to clipboard: " + text);
+        }
+
+        // Mascot Reaction Sentences
+        const messages = [
+            "Good luck gardening! 🌱",
+            "Did you check the weather cycle? 🌧️",
+            "Keep grinding those Sheckles! 💰",
+            "You're doing great, Tycoon! ✨",
+            "Let's find some Mythic loops! 🌟"
+        ];
+
+        let speechTimeout;
+
+        function triggerMascotSpeech() {
+            const bubble = document.getElementById('speechBubble');
+            
+            // Pick a random line
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            bubble.innerText = randomMessage;
+            
+            // Pop open the bubble animation
+            bubble.classList.add('show');
+            
+            // Clear past timers if clicked rapidly
+            clearTimeout(speechTimeout);
+            
+            // Hide after 3 seconds
+            speechTimeout = setTimeout(() => {
+                bubble.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
